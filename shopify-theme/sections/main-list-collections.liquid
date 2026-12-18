@@ -1,0 +1,21 @@
+<div class="wrap page">
+  <h1>{{ 'general.all_collections' | t }}</h1>
+  <div class="grid">
+    {%- for collection in collections -%}
+      <article class="card">
+        <a class="tile" href="{{ collection.url }}" tabindex="-1" aria-hidden="true">
+          {%- if collection.featured_image -%}
+            {{ collection.featured_image | image_url: width: 720 | image_tag: loading: 'lazy', widths: '240, 360, 480, 720', sizes: '(min-width: 750px) 25vw, 50vw' }}
+          {%- else -%}
+            {{ 'collection-1' | placeholder_svg_tag: 'placeholder' }}
+          {%- endif -%}
+        </a>
+        <div class="meta"><h3><a href="{{ collection.url }}">{{ collection.title | escape }}</a></h3></div>
+      </article>
+    {%- endfor -%}
+  </div>
+</div>
+
+{% schema %}
+{ "name": "Collections list" }
+{% endschema %}

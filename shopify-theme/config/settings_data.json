@@ -1,0 +1,15 @@
+{
+  "current": {
+    "color_background": "#FDF7F1",
+    "color_surface": "#FFFCF8",
+    "color_text": "#4B3B34",
+    "color_text_soft": "#7D6B62",
+    "color_accent": "#A9644F",
+    "color_accent_soft": "#BE7D69",
+    "color_highlight": "#A7B7C4",
+    "color_star": "#F1C97F",
+    "color_line": "#EBDFD3",
+    "type_heading_font": "fredoka_n4",
+    "type_body_font": "figtree_n4"
+  }
+}

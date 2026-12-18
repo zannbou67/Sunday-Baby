@@ -1,0 +1,47 @@
+<div class="wrap page">
+  <h1>{{ 'cart.title' | t }}</h1>
+  {%- if cart.item_count == 0 -%}
+    <p class="lede">{{ 'cart.empty' | t }}</p>
+    <div><a class="btn" href="{{ routes.all_products_collection_url }}">{{ 'general.continue_shopping' | t }}</a></div>
+  {%- else -%}
+    <form action="{{ routes.cart_url }}" method="post">
+      <div class="cart-rows">
+        {%- for item in cart.items -%}
+          <div class="cart-row">
+            <a class="tile" href="{{ item.url }}" tabindex="-1" aria-hidden="true">
+              {%- if item.image -%}
+                {{ item.image | image_url: width: 240 | image_tag: loading: 'lazy' }}
+              {%- else -%}
+                {{ 'product-1' | placeholder_svg_tag: 'placeholder' }}
+              {%- endif -%}
+            </a>
+            <div>
+              <a href="{{ item.url }}"><strong>{{ item.product.title | escape }}</strong></a>
+              {%- unless item.product.has_only_default_variant -%}
+                <small>{{ item.variant.title | escape }}</small>
+              {%- endunless -%}
+              <small><a href="{{ item.url_to_remove }}">{{ 'cart.remove' | t }}</a></small>
+            </div>
+            <div class="qty-cell">
+              <label class="visually-hidden" for="CartQuantity-{{ forloop.index }}">{{ 'cart.quantity_for' | t: title: item.product.title }}</label>
+              <input id="CartQuantity-{{ forloop.index }}" type="number" name="updates[]" value="{{ item.quantity }}" min="0" inputmode="numeric">
+            </div>
+            <span class="price">{{ item.final_line_price | money }}</span>
+          </div>
+        {%- endfor -%}
+      </div>
+      <div class="cart-foot">
+        <div class="total"><span>{{ 'cart.subtotal' | t }}</span><span>{{ cart.total_price | money }}</span></div>
+        <small>{{ 'cart.taxes_note' | t }}</small>
+        <div class="cart-actions">
+          <button class="btn outline" type="submit" name="update">{{ 'cart.update' | t }}</button>
+          <button class="btn" type="submit" name="checkout">{{ 'cart.checkout' | t }}</button>
+        </div>
+      </div>
+    </form>
+  {%- endif -%}
+</div>
+
+{% schema %}
+{ "name": "Cart" }
+{% endschema %}

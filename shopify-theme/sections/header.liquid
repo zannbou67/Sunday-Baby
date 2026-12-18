@@ -1,0 +1,30 @@
+<header>
+  <div class="wrap bar">
+    <a class="brand" href="{{ routes.root_url }}" aria-label="{{ shop.name | escape }}">
+      {%- if settings.logo != blank -%}
+        {{ settings.logo | image_url: height: 120 | image_tag: loading: 'eager', alt: shop.name }}
+      {%- else -%}
+        <img src="{{ 'wordmark.png' | asset_url }}" alt="{{ shop.name | escape }}" width="1130" height="242" loading="eager">
+      {%- endif -%}
+    </a>
+    <nav aria-label="{{ 'general.menu' | t }}">
+      {%- for link in section.settings.menu.links -%}
+        <a href="{{ link.url }}"{% if link.current %} aria-current="page"{% endif %}>{{ link.title | escape }}</a>
+      {%- endfor -%}
+      {%- if section.settings.show_search -%}
+        <a href="{{ routes.search_url }}">{{ 'general.search' | t }}</a>
+      {%- endif -%}
+      <a class="bagbtn" href="{{ routes.cart_url }}">{{ 'general.bag' | t }} <span class="count">{{ cart.item_count }}</span></a>
+    </nav>
+  </div>
+</header>
+
+{% schema %}
+{
+  "name": "Header",
+  "settings": [
+    { "type": "link_list", "id": "menu", "label": "Menu", "default": "main-menu" },
+    { "type": "checkbox", "id": "show_search", "label": "Show search link", "default": true }
+  ]
+}
+{% endschema %}

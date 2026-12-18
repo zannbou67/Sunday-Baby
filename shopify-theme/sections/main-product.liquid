@@ -1,0 +1,61 @@
+{%- assign current = product.selected_or_first_available_variant -%}
+<div class="wrap product">
+  <div class="product__media">
+    {%- for media in product.media -%}
+      {%- assign eager = 'lazy' -%}
+      {%- if forloop.first -%}{%- assign eager = 'eager' -%}{%- endif -%}
+      {{ media.preview_image | image_url: width: 1400 | image_tag: loading: eager, widths: '400, 700, 1000, 1400', sizes: '(min-width: 820px) 50vw, 100vw', alt: media.alt }}
+    {%- else -%}
+      {{ 'product-1' | placeholder_svg_tag: 'placeholder' }}
+    {%- endfor -%}
+  </div>
+  <div class="product__info">
+    {%- if product.vendor != blank and section.settings.show_vendor -%}
+      <span class="kicker">{{ product.vendor | escape }}</span>
+    {%- endif -%}
+    <h1>{{ product.title | escape }}</h1>
+    <p class="product__price">
+      {{ current.price | money }}
+      {%- if current.compare_at_price > current.price %} <s>{{ current.compare_at_price | money }}</s>{% endif -%}
+    </p>
+    {%- form 'product', product -%}
+      {%- if product.has_only_default_variant -%}
+        <input type="hidden" name="id" value="{{ current.id }}">
+      {%- else -%}
+        <label class="field" for="ProductVariant-{{ section.id }}">
+          {{ 'products.choose_option' | t }}
+          <select id="ProductVariant-{{ section.id }}" name="id">
+            {%- for variant in product.variants -%}
+              <option value="{{ variant.id }}"{% if variant == current %} selected{% endif %}{% unless variant.available %} disabled{% endunless %}>
+                {{ variant.title | escape }} · {{ variant.price | money }}{% unless variant.available %} · {{ 'products.sold_out' | t }}{% endunless %}
+              </option>
+            {%- endfor -%}
+          </select>
+        </label>
+      {%- endif -%}
+      <label class="field" for="ProductQuantity-{{ section.id }}">
+        {{ 'products.quantity' | t }}
+        <input id="ProductQuantity-{{ section.id }}" type="number" name="quantity" value="1" min="1" inputmode="numeric">
+      </label>
+      <button class="btn" type="submit" name="add"{% unless current.available %} disabled{% endunless %}>
+        {%- if current.available -%}{{ 'products.add_to_bag' | t }}{%- else -%}{{ 'products.sold_out' | t }}{%- endif -%}
+      </button>
+      {%- if section.settings.show_dynamic_checkout -%}
+        {{ form | payment_button }}
+      {%- endif -%}
+    {%- endform -%}
+    {%- if product.description != blank -%}
+      <div class="rte">{{ product.description }}</div>
+    {%- endif -%}
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Product",
+  "settings": [
+    { "type": "checkbox", "id": "show_vendor", "label": "Show vendor", "default": false },
+    { "type": "checkbox", "id": "show_dynamic_checkout", "label": "Show quick checkout buttons", "default": true }
+  ]
+}
+{% endschema %}

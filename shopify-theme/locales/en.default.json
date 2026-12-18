@@ -1,0 +1,46 @@
+{
+  "general": {
+    "skip_to_content": "Skip to content",
+    "home": "Home",
+    "menu": "Main",
+    "footer_menu": "Footer",
+    "bag": "Bag",
+    "search": "Search",
+    "search_placeholder": "Search the shop",
+    "no_results": "Nothing matched \"{{ terms }}\". Try a different word.",
+    "results_for": "Results for \"{{ terms }}\"",
+    "not_found_title": "This page has wandered off",
+    "not_found_text": "The link may be old, or the page may have moved.",
+    "continue_shopping": "Back to the shop",
+    "password_title": "Opening soon",
+    "password_label": "Store password",
+    "password_submit": "Enter",
+    "read_more": "Read more",
+    "all_collections": "Collections"
+  },
+  "products": {
+    "add_to_bag": "Add to bag",
+    "sold_out": "Sold out",
+    "sale": "Sale",
+    "quantity": "Quantity",
+    "choose_option": "Choose an option",
+    "empty_collection": "No products here yet. Check back soon.",
+    "placeholder_title": "Product title"
+  },
+  "cart": {
+    "title": "Your bag",
+    "empty": "Your bag is empty. Something soft is waiting in the shop.",
+    "subtotal": "Subtotal",
+    "taxes_note": "Taxes and shipping are calculated at checkout.",
+    "update": "Update bag",
+    "checkout": "Checkout",
+    "remove": "Remove",
+    "quantity_for": "Quantity for {{ title }}"
+  },
+  "newsletter": {
+    "email_label": "Email address",
+    "email_placeholder": "Your email address",
+    "submit": "Sign up",
+    "success": "Thank you. You are on the list."
+  }
+}

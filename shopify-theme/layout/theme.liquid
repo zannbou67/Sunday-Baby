@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="{{ request.locale.iso_code }}">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="canonical" href="{{ canonical_url }}">
+    {%- if settings.favicon != blank -%}
+      <link rel="icon" type="image/png" href="{{ settings.favicon | image_url: width: 32, height: 32 }}">
+    {%- endif -%}
+    <title>
+      {{ page_title }}
+      {%- if current_tags %} &ndash; {{ current_tags | join: ', ' }}{% endif -%}
+      {%- unless page_title contains shop.name %} &ndash; {{ shop.name }}{% endunless -%}
+    </title>
+    {%- if page_description -%}
+      <meta name="description" content="{{ page_description | escape }}">
+    {%- endif -%}
+
+    {{ content_for_header }}
+
+    {%- liquid
+      assign heading_font = settings.type_heading_font
+      assign heading_medium = heading_font | font_modify: 'weight', '500'
+      assign body_font = settings.type_body_font
+      assign body_medium = body_font | font_modify: 'weight', '500'
+      assign body_bold = body_font | font_modify: 'weight', '600'
+    -%}
+    {{ 'base.css' | asset_url | stylesheet_tag }}
+    {% style %}
+      {{ heading_font | font_face: font_display: 'swap' }}
+      {{ heading_medium | font_face: font_display: 'swap' }}
+      {{ body_font | font_face: font_display: 'swap' }}
+      {{ body_medium | font_face: font_display: 'swap' }}
+      {{ body_bold | font_face: font_display: 'swap' }}
+      :root {
+        --cream: {{ settings.color_background }};
+        --paper: {{ settings.color_surface }};
+        --ink: {{ settings.color_text }};
+        --ink-soft: {{ settings.color_text_soft }};
+        --clay: {{ settings.color_accent }};
+        --clay-soft: {{ settings.color_accent_soft }};
+        --moon: {{ settings.color_highlight }};
+        --star: {{ settings.color_star }};
+        --line: {{ settings.color_line }};
+        --display: {{ heading_font.family }}, {{ heading_font.fallback_families }};
+        --body: {{ body_font.family }}, {{ body_font.fallback_families }};
+      }
+    {% endstyle %}
+    <script src="{{ 'theme.js' | asset_url }}" defer></script>
+  </head>
+
+  <body class="template-{{ template.name }}">
+    <a class="skip" href="#MainContent">{{ 'general.skip_to_content' | t }}</a>
+    {% sections 'header-group' %}
+    <main id="MainContent" tabindex="-1">
+      {{ content_for_layout }}
+    </main>
+    {% sections 'footer-group' %}
+  </body>
+</html>

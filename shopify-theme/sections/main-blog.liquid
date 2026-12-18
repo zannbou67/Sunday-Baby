@@ -1,0 +1,22 @@
+{%- paginate blog.articles by 10 -%}
+  <div class="wrap page page--narrow">
+    <h1>{{ blog.title | escape }}</h1>
+    <div class="list">
+      {%- for article in blog.articles -%}
+        <article>
+          <h2><a href="{{ article.url }}">{{ article.title | escape }}</a></h2>
+          <small>{{ article.published_at | date: format: 'date' }}</small>
+          <p class="lede">{{ article.excerpt_or_content | strip_html | truncatewords: 40 }}</p>
+          <a class="btn ghost" href="{{ article.url }}">{{ 'general.read_more' | t }}</a>
+        </article>
+      {%- endfor -%}
+    </div>
+    {%- if paginate.pages > 1 -%}
+      <nav class="pagination" aria-label="Pagination">{{ paginate | default_pagination }}</nav>
+    {%- endif -%}
+  </div>
+{%- endpaginate -%}
+
+{% schema %}
+{ "name": "Blog" }
+{% endschema %}

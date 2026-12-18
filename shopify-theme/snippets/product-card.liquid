@@ -1,0 +1,35 @@
+{% comment %}
+  Product card for grids.
+  Accepts:
+  - product: {Object} product to show. When blank, a placeholder card is shown.
+  Usage: {% render 'product-card', product: product %}
+{% endcomment %}
+<article class="card">
+  {%- if product != blank -%}
+    <a class="tile" href="{{ product.url }}" tabindex="-1" aria-hidden="true">
+      {%- if product.featured_image -%}
+        {{ product.featured_image | image_url: width: 720 | image_tag: loading: 'lazy', widths: '240, 360, 480, 720', sizes: '(min-width: 750px) 25vw, 50vw' }}
+      {%- else -%}
+        {{ 'product-1' | placeholder_svg_tag: 'placeholder' }}
+      {%- endif -%}
+      {%- if product.available == false -%}
+        <span class="tag">{{ 'products.sold_out' | t }}</span>
+      {%- elsif product.compare_at_price > product.price -%}
+        <span class="tag">{{ 'products.sale' | t }}</span>
+      {%- endif -%}
+    </a>
+    <div class="meta">
+      <h3><a href="{{ product.url }}">{{ product.title | escape }}</a></h3>
+      <span class="price">
+        {{- product.price | money -}}
+        {%- if product.compare_at_price > product.price %} <s>{{ product.compare_at_price | money }}</s>{% endif -%}
+      </span>
+    </div>
+  {%- else -%}
+    <div class="tile">{{ 'product-1' | placeholder_svg_tag: 'placeholder' }}</div>
+    <div class="meta">
+      <h3>{{ 'products.placeholder_title' | t }}</h3>
+      <span class="price">{{ 1999 | money }}</span>
+    </div>
+  {%- endif -%}
+</article>

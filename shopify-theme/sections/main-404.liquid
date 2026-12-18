@@ -1,0 +1,9 @@
+<div class="wrap page center">
+  <h1>{{ 'general.not_found_title' | t }}</h1>
+  <p class="lede">{{ 'general.not_found_text' | t }}</p>
+  <a class="btn" href="{{ routes.all_products_collection_url }}">{{ 'general.continue_shopping' | t }}</a>
+</div>
+
+{% schema %}
+{ "name": "404" }
+{% endschema %}

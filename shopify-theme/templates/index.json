@@ -1,0 +1,42 @@
+{
+  "sections": {
+    "hero": {
+      "type": "hero",
+      "settings": {
+        "button_link": "shopify://collections/all",
+        "link_url": "/#size-guide"
+      }
+    },
+    "promises": {
+      "type": "promises",
+      "blocks": {
+        "promise_1": { "type": "promise", "settings": { "heading": "Kind to new skin", "text": "Breathable organic cotton, with flat seams and no scratchy labels." } },
+        "promise_2": { "type": "promise", "settings": { "heading": "Made for 3am changes", "text": "Two-way zips and nickel-free snaps that line up in the dark." } },
+        "promise_3": { "type": "promise", "settings": { "heading": "Washes beautifully", "text": "Pre-washed so it keeps its shape and softness at 40°." } }
+      },
+      "block_order": ["promise_1", "promise_2", "promise_3"]
+    },
+    "featured": { "type": "featured-collection", "settings": {} },
+    "size_guide": {
+      "type": "size-guide",
+      "blocks": {
+        "row_1": { "type": "row", "settings": { "size": "NB", "age": "Newborn", "weight": "up to 3.5 kg · 8 lb", "height": "up to 50 cm" } },
+        "row_2": { "type": "row", "settings": { "size": "0–3M", "age": "0–3 months", "weight": "3.5–6 kg · 8–13 lb", "height": "50–62 cm" } },
+        "row_3": { "type": "row", "settings": { "size": "3–6M", "age": "3–6 months", "weight": "6–8 kg · 13–18 lb", "height": "62–68 cm" } },
+        "row_4": { "type": "row", "settings": { "size": "6–12M", "age": "6–12 months", "weight": "8–10 kg · 18–22 lb", "height": "68–80 cm" } },
+        "row_5": { "type": "row", "settings": { "size": "12–18M", "age": "12–18 months", "weight": "10–12 kg · 22–26 lb", "height": "80–86 cm" } }
+      },
+      "block_order": ["row_1", "row_2", "row_3", "row_4", "row_5"],
+      "settings": {
+        "text": "Ages are only a rough guide. If your little one sits between two sizes, choose the larger one. Sleeves roll up, and they will grow into it by next month."
+      }
+    },
+    "story": {
+      "type": "story",
+      "settings": {
+        "text": "<p>Sunday Baby began with one wish: clothes as calm as the best morning of the week. No stiff collars, no fiddly buttons, nothing that needs ironing.</p><p>We keep the collection small on purpose. A few well-made pieces in colours that all go together, so getting dressed is the easy part of the day.</p>"
+      }
+    }
+  },
+  "order": ["hero", "promises", "featured", "size_guide", "story"]
+}

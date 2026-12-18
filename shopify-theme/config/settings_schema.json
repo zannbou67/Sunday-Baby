@@ -1,0 +1,38 @@
+[
+  {
+    "name": "theme_info",
+    "theme_name": "Sunday Baby",
+    "theme_version": "1.0.0",
+    "theme_author": "Sunday Baby",
+    "theme_documentation_url": "https://github.com/zannbou67/Sunday-Baby",
+    "theme_support_url": "https://github.com/zannbou67/Sunday-Baby/issues"
+  },
+  {
+    "name": "Brand",
+    "settings": [
+      { "type": "image_picker", "id": "logo", "label": "Header logo", "info": "Leave empty to use the Sunday Baby wordmark that ships with the theme." },
+      { "type": "image_picker", "id": "favicon", "label": "Favicon" }
+    ]
+  },
+  {
+    "name": "Colors",
+    "settings": [
+      { "type": "color", "id": "color_background", "label": "Background", "default": "#FDF7F1" },
+      { "type": "color", "id": "color_surface", "label": "Cards and panels", "default": "#FFFCF8" },
+      { "type": "color", "id": "color_text", "label": "Text", "default": "#4B3B34" },
+      { "type": "color", "id": "color_text_soft", "label": "Secondary text", "default": "#7D6B62" },
+      { "type": "color", "id": "color_accent", "label": "Accent and buttons", "default": "#A9644F" },
+      { "type": "color", "id": "color_accent_soft", "label": "Soft accent", "default": "#BE7D69" },
+      { "type": "color", "id": "color_highlight", "label": "Highlight blue", "default": "#A7B7C4" },
+      { "type": "color", "id": "color_star", "label": "Star yellow", "default": "#F1C97F" },
+      { "type": "color", "id": "color_line", "label": "Lines and borders", "default": "#EBDFD3" }
+    ]
+  },
+  {
+    "name": "Typography",
+    "settings": [
+      { "type": "font_picker", "id": "type_heading_font", "label": "Headings", "default": "fredoka_n4" },
+      { "type": "font_picker", "id": "type_body_font", "label": "Body", "default": "figtree_n4" }
+    ]
+  }
+]
